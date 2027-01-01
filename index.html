@@ -1,0 +1,1369 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rencana Kita | Wedding Planner</title>
+
+<style>
+:root{
+  --bg:#f5f6f2;
+  --white:#fff;
+  --green:#526b5b;
+  --dark:#293f34;
+  --soft:#eaf0e9;
+  --text:#29362e;
+  --muted:#89938b;
+  --border:#e5e9e3;
+  --gold:#c5a36c;
+  --cream:#f5eee2;
+  --red:#b75b50;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:245px;
+  background:var(--dark);
+  color:white;
+  padding:28px 18px;
+  flex-shrink:0;
+}
+.brand{font-size:23px;font-weight:bold;letter-spacing:-.7px}
+.brand-sub{font-size:11px;color:#c2d0c5;margin-top:6px;margin-bottom:35px}
+.nav-label{
+  color:#aebdb1;
+  font-size:10px;
+  letter-spacing:2px;
+  margin:22px 10px 10px;
+}
+.nav button{
+  display:block;
+  width:100%;
+  padding:12px 13px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:#e3eae4;
+  text-align:left;
+  margin:3px 0;
+  font-size:13px;
+  transition:.2s;
+}
+.nav button:hover,.nav button.active{
+  background:#ffffff20;
+  color:white;
+}
+.main{flex:1;min-width:0;padding:30px}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:27px;
+}
+.topbar h1{font-size:25px;margin:0 0 6px}
+.subtitle{font-size:13px;color:var(--muted)}
+.date-label{font-size:12px;color:var(--muted)}
+.page{display:none}
+.page.active{display:block}
+.card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px;
+  margin-bottom:17px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:18px;
+}
+.stat-label{font-size:12px;color:var(--muted)}
+.stat-value{font-size:23px;font-weight:bold;margin:12px 0 5px}
+.stat-note{font-size:11px;color:var(--muted)}
+.section-title{font-size:17px;font-weight:bold;margin:0 0 16px}
+.progress{
+  width:100%;
+  height:8px;
+  background:#edf0eb;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+.progress div{
+  height:100%;
+  background:var(--green);
+  border-radius:20px;
+  transition:width .5s;
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.field{margin-bottom:13px}
+.field label{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:7px;
+}
+input,select,textarea{
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:11px 12px;
+  background:white;
+  color:var(--text);
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+textarea{resize:vertical;min-height:75px}
+.btn{
+  border:0;
+  background:var(--green);
+  color:white;
+  padding:11px 16px;
+  border-radius:9px;
+  font-size:12px;
+  transition:.2s;
+}
+.btn:hover{background:var(--dark)}
+.btn.secondary{background:var(--soft);color:var(--dark)}
+.btn.danger{background:#f7e8e6;color:var(--red)}
+.btn.small{padding:7px 10px;font-size:11px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{
+  text-align:left;
+  padding:12px 10px;
+  border-bottom:1px solid var(--border);
+  vertical-align:middle;
+}
+th{color:var(--muted);font-weight:normal}
+td{line-height:1.5}
+.check-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+.check-row input{width:16px;height:16px;accent-color:var(--green)}
+.check-row.done span{text-decoration:line-through;color:var(--muted)}
+.month-card{margin-bottom:12px}
+.month-head{font-weight:bold;font-size:14px;margin-bottom:8px}
+.note{font-size:11px;color:var(--muted);line-height:1.7}
+.link{color:var(--green);text-decoration:none;font-weight:bold}
+.link:hover{text-decoration:underline}
+.empty{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+.status{
+  display:inline-block;
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:10px;
+  background:var(--soft);
+  color:var(--dark);
+}
+
+/* DASHBOARD HERO */
+.hero{
+  position:relative;
+  overflow:hidden;
+  border-radius:20px;
+  padding:27px;
+  color:white;
+  background:linear-gradient(125deg,#293f34 0%,#526b5b 65%,#718473 100%);
+  margin-bottom:19px;
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  width:300px;height:300px;
+  border:1px solid #ffffff18;
+  border-radius:50%;
+  right:-90px;top:-155px;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:210px;height:210px;
+  border:1px solid #ffffff15;
+  border-radius:50%;
+  right:30px;bottom:-160px;
+}
+.hero-content{position:relative;z-index:1}
+.hero-kicker{
+  font-size:10px;
+  letter-spacing:3px;
+  color:#d8c49e;
+  margin-bottom:12px;
+}
+.hero h2{
+  font-family:Georgia,serif;
+  font-weight:normal;
+  font-size:32px;
+  margin:0 0 7px;
+}
+.hero-desc{color:#d9e2da;font-size:12px;line-height:1.7;margin-bottom:22px}
+.date-setting{
+  display:flex;
+  gap:9px;
+  align-items:end;
+  flex-wrap:wrap;
+  margin-bottom:24px;
+}
+.date-setting .field{margin:0;width:220px;max-width:100%}
+.date-setting label{color:#dbe4dc}
+.date-setting input{background:#ffffffed;border:0}
+.countdown-wrap{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:16px;
+  align-items:stretch;
+}
+.days-panel{
+  background:#ffffff13;
+  border:1px solid #ffffff25;
+  border-radius:16px;
+  padding:18px 20px;
+  min-height:150px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.count-label{
+  font-size:10px;
+  letter-spacing:2px;
+  color:#d9e2da;
+}
+.days-number{
+  font-family:Georgia,serif;
+  font-size:clamp(60px,8vw,91px);
+  line-height:1;
+  margin:10px 0 5px;
+  color:#fff;
+  letter-spacing:-4px;
+  font-variant-numeric:tabular-nums;
+}
+.days-caption{font-size:12px;color:#e1e8e1}
+.time-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+.time-box{
+  background:#ffffff13;
+  border:1px solid #ffffff25;
+  border-radius:14px;
+  padding:15px 10px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+.time-number{
+  font-size:31px;
+  font-weight:bold;
+  font-variant-numeric:tabular-nums;
+}
+.time-unit{
+  font-size:9px;
+  color:#d8e0d9;
+  letter-spacing:2px;
+  margin-top:4px;
+}
+.wedding-date-display{
+  font-family:Georgia,serif;
+  font-size:17px;
+  color:#f0dfbd;
+  margin-top:20px;
+}
+.count-message{
+  color:#d9e2da;
+  font-size:11px;
+  margin-top:7px;
+}
+.hero-progress{margin-top:24px}
+.hero-progress-head{
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:#e0e7e0;
+}
+.hero .progress{background:#ffffff27;height:6px}
+.hero .progress div{background:#d9c293}
+.dashboard-heading{font-size:15px;font-weight:bold;margin:22px 0 13px}
+.stat-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+}
+.stat-icon{
+  width:33px;height:33px;border-radius:10px;
+  background:var(--soft);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;margin-bottom:14px;
+}
+.stat-card .stat-value{font-size:20px;overflow-wrap:anywhere}
+.dashboard-lower{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.dashboard-lower .card{margin-bottom:0}
+.mini-progress-row{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  margin:15px 0 5px;
+}
+@media(max-width:950px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .app{display:block}
+  .sidebar{width:100%;padding:15px}
+  .brand{font-size:20px}
+  .brand-sub{margin-bottom:13px}
+  .nav-label{display:none}
+  .nav{display:flex;overflow-x:auto;gap:5px}
+  .nav button{white-space:nowrap;width:auto;padding:10px;font-size:11px}
+  .main{padding:18px 13px}
+  .topbar h1{font-size:21px}
+  .hero{padding:20px}
+  .hero h2{font-size:26px}
+  .countdown-wrap{grid-template-columns:1fr}
+  .days-panel{min-height:130px}
+  .days-number{font-size:72px}
+  .time-grid{grid-template-columns:repeat(4,1fr)}
+  .time-box{padding:13px 5px}
+  .time-number{font-size:23px}
+  .time-unit{font-size:8px;letter-spacing:1px}
+  .dashboard-lower{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  .grid{gap:9px}
+  .stat-card{padding:13px}
+  .stat-card .stat-value{font-size:16px}
+  .stat-label{font-size:11px}
+  .form-grid{grid-template-columns:1fr}
+  .days-number{font-size:64px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="brand">RENCANA CICIRARA♡♡</div>
+  <div class="brand-sub">WEDDING PLANNING DASHBOARD</div>
+
+  <div class="nav-label">MENU UTAMA</div>
+  <div class="nav">
+    <button class="active" data-page="dashboard">⌂ Dashboard</button>
+    <button data-page="rundown">▤ Rundown 10 Bulan</button>
+    <button data-page="savings">◈ Tabungan</button>
+    <button data-page="seserahan">♡ Seserahan</button>
+    <button data-page="mahar">✧ Mahar</button>
+    <button data-page="kua">▣ Dokumen KUA</button>
+    <button data-page="guests">♧ Daftar Tamu</button>
+    <button data-page="venue">⌂ Venue</button>
+    <button data-page="health">＋ Kesehatan</button>
+    <button data-page="backup">⚙ Backup Data</button>
+  </div>
+</aside>
+
+<main class="main">
+<div class="topbar">
+  <div>
+    <h1 id="pageTitle">Dashboard</h1>
+    <div class="subtitle">Mempersiapkan hari istimewa kita.</div>
+  </div>
+  <div class="date-label" id="today"></div>
+</div>
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-kicker">A JOURNEY TO FOREVER</div>
+      <h2>Our Wedding Journey ♡</h2>
+      <div class="hero-desc">
+        Satu tujuan, dua hati, dan perjalanan membangun rumah bersama.
+      </div>
+
+      <div class="date-setting">
+        <div class="field">
+          <label>Tanggal Pernikahan / Hari H</label>
+          <input type="date" id="weddingDate">
+        </div>
+        <button class="btn secondary" onclick="saveWeddingDate()">
+          Simpan Tanggal
+        </button>
+      </div>
+
+      <div class="countdown-wrap">
+        <div class="days-panel">
+          <div class="count-label">COUNTDOWN MENUJU KEISTIMEWAAN</div>
+          <div class="days-number" id="countDays">---</div>
+          <div class="days-caption">HARI MENUJU PERNIKAHAN</div>
+        </div>
+
+        <div class="time-grid">
+          <div class="time-box">
+            <div class="time-number" id="countHours">00</div>
+            <div class="time-unit">JAM</div>
+          </div>
+          <div class="time-box">
+            <div class="time-number" id="countMinutes">00</div>
+            <div class="time-unit">MENIT</div>
+          </div>
+          <div class="time-box">
+            <div class="time-number" id="countSeconds">00</div>
+            <div class="time-unit">DETIK</div>
+          </div>
+          <div class="time-box">
+            <div class="time-number" id="countWeeks">--</div>
+            <div class="time-unit">MINGGU</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wedding-date-display" id="weddingDateDisplay">
+        ♡Tanggal Istimewa Kita♡
+      </div>
+      <div class="count-message" id="countdownMessage">
+        Setiap detik membawa kita lebih dekat.
+      </div>
+
+      <div class="hero-progress">
+        <div class="hero-progress-head">
+          <span>Perjalanan menuju Hari H</span>
+          <span id="countProgressText">Tanggal belum ditentukan</span>
+        </div>
+        <div class="progress">
+          <div id="countProgressBar" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-heading">Ringkasan Pernikahan</div>
+  <div class="grid">
+    <div class="stat-card">
+      <div class="stat-icon">◈</div>
+      <div class="stat-label">Target Tabungan</div>
+      <div class="stat-value" id="dashTarget">Rp0</div>
+      <div class="stat-note">Target dana pernikahan</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">♡</div>
+      <div class="stat-label">Tabungan Terkumpul</div>
+      <div class="stat-value" id="dashSaved">Rp0</div>
+      <div class="stat-note">Total setoran berdua</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">↗</div>
+      <div class="stat-label">Sisa Target</div>
+      <div class="stat-value" id="dashRemaining">Rp0</div>
+      <div class="stat-note">Dana yang masih dibutuhkan</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">♧</div>
+      <div class="stat-label">Jumlah Tamu</div>
+      <div class="stat-value" id="dashGuests">0</div>
+      <div class="stat-note">Estimasi seluruh tamu</div>
+    </div>
+  </div>
+
+  <div class="dashboard-lower">
+    <div class="card">
+      <h3 class="section-title">Progres Tabungan</h3>
+      <div class="progress"><div id="savingBar" style="width:0%"></div></div>
+      <div class="note" id="savingText">0% dari target tercapai.</div>
+    </div>
+    <div class="card">
+      <h3 class="section-title">Progres Persiapan</h3>
+      <div class="progress"><div id="overallBar" style="width:0%"></div></div>
+      <div class="note" id="overallText">0% checklist selesai.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:17px">
+    <h3 class="section-title">Catatan Persiapan</h3>
+    <textarea id="dashboardNote" placeholder="Tulis catatan penting persiapan pernikahan..."></textarea>
+    <div class="actions">
+      <button class="btn" onclick="saveNote()">Simpan Catatan</button>
+    </div>
+  </div>
+</section>
+
+<!-- RUNDOWN -->
+<section class="page" id="rundown">
+  <div class="card">
+    <h3 class="section-title">Rundown 10 Bulan</h3>
+    <p class="note">Tandai kegiatan setelah selesai. Progres akan masuk ke dashboard.</p>
+    <div id="rundownList"></div>
+  </div>
+</section>
+
+<!-- TABUNGAN -->
+<section class="page" id="savings">
+  <div class="card">
+    <h3 class="section-title">Pengaturan Target Tabungan</h3>
+    <div class="form-grid">
+      <div class="field">
+        <label>Target dana pernikahan</label>
+        <input id="target" class="rupiah" placeholder="Rp70.000.000">
+      </div>
+      <div class="field">
+        <label>Durasi menabung (bulan)</label>
+        <input type="number" id="months" min="1" value="8">
+      </div>
+      <div class="field">
+        <label>Kontribusi Cici per bulan</label>
+        <input id="contribCici" class="rupiah" placeholder="Rp2.000.000">
+      </div>
+      <div class="field">
+        <label>Kontribusi Alzura per bulan</label>
+        <input id="contribAlzura" class="rupiah" placeholder="Rp5.000.000">
+      </div>
+    </div>
+    <button class="btn" onclick="saveSettings()">Simpan Pengaturan</button>
+  </div>
+
+  <div class="grid">
+    <div class="stat-card">
+      <div class="stat-label">Target Bulanan</div>
+      <div class="stat-value" id="monthlyTarget">Rp0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Kontribusi Bulanan</div>
+      <div class="stat-value" id="monthlyContribution">Rp0</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="section-title">Catat Setoran Tabungan</h3>
+    <div class="form-grid">
+      <div class="field">
+        <label>Nama penyetor</label>
+        <select id="depositor">
+          <option value="A">Cici</option>
+          <option value="B">Alzura</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Jumlah setoran</label>
+        <input id="depositAmount" class="rupiah" placeholder="Rp500.000">
+      </div>
+      <div class="field">
+        <label>Tanggal setoran</label>
+        <input type="date" id="depositDate">
+      </div>
+    </div>
+    <button class="btn" onclick="addDeposit()">+ Tambah Setoran</button>
+  </div>
+
+  <div class="card">
+    <h3 class="section-title">Riwayat Setoran</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tanggal</th><th>Penyetor</th><th>Nominal</th><th>Aksi</th></tr></thead>
+        <tbody id="depositTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SESERAHAN -->
+<section class="page" id="seserahan">
+  <div class="card">
+    <h3 class="section-title">DAFTAR SESERAHAN</h3>
+    <div class="form-grid">
+      <div class="field">
+        <label>Nama barang</label>
+        <input id="giftName" placeholder="Contoh: Tas, sepatu, skincare">
+      </div>
+      <div class="field">
+        <label>Jumlah</label>
+        <input type="number" id="giftQty" min="1" value="1">
+      </div>
+      <div class="field">
+        <label>Harga barang</label>
+        <input id="giftPrice" class="rupiah" placeholder="Rp500.000">
+      </div>
+      <div class="field">
+        <label>Link produk (opsional)</label>
+        <input id="giftLink" type="url" placeholder="https://...">
+      </div>
+    </div>
+    <button class="btn" onclick="addGift()">+ Tambah Seserahan</button>
+  </div>
+
+  <div class="card">
+    <h3 class="section-title">Daftar Barang dan Estimasi Biaya</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Barang</th><th>Qty</th><th>Harga</th><th>Total</th><th>Status</th><th>Produk</th><th>Aksi</th></tr></thead>
+        <tbody id="giftTable"></tbody>
+      </table>
+    </div>
+    <div class="stat-value" id="giftTotal">Total: Rp0</div>
+  </div>
+</section>
+
+<!-- MAHAR -->
+<section class="page" id="mahar">
+  <div class="card">
+    <h3 class="section-title">PERENCANAAN MAHAR</h3>
+    <div class="form-grid">
+      <div class="field">
+        <label>Jenis mahar</label>
+        <select id="maharType">
+          <option>Uang tunai</option>
+          <option>Emas</option>
+          <option>Perhiasan</option>
+          <option>Al-Qur'an</option>
+          <option>Perlengkapan ibadah</option>
+          <option>Lainnya</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Nominal / nilai (Rp)</label>
+        <input id="maharValue" class="rupiah" placeholder="Rp1.000.000">
+      </div>
+      <div class="field">
+        <label>Detail mahar</label>
+        <input id="maharDetail" placeholder="Contoh: Emas 5 gram">
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <select id="maharStatus">
+          <option>Belum dibeli</option>
+          <option>Sudah dibeli</option>
+          <option>Sudah disiapkan</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>Catatan</label>
+      <textarea id="maharNote" placeholder="Catatan tambahan..."></textarea>
+    </div>
+    <button class="btn" onclick="saveMahar()">Simpan Mahar</button>
+  </div>
+  <div class="card">
+    <h3 class="section-title">Rincian Mahar</h3>
+    <div id="maharDisplay" class="note">Belum ada data mahar.</div>
+  </div>
+</section>
+
+<!-- KUA -->
+<section class="page" id="kua">
+  <div class="card">
+    <h3 class="section-title">Checklist Dokumen KUA</h3>
+    <p class="note">Persyaratan dapat berbeda sesuai kondisi calon pengantin dan ketentuan KUA setempat. Konfirmasikan dokumen final ke KUA tujuan.</p>
+    <div id="kuaList"></div>
+  </div>
+</section>
+
+<!-- TAMU -->
+<section class="page" id="guests">
+  <div class="card">
+    <h3 class="section-title">Tambah Daftar Tamu</h3>
+    <div class="form-grid">
+      <div class="field">
+        <label>Nama tamu / keluarga</label>
+        <input id="guestName" placeholder="Nama tamu">
+      </div>
+      <div class="field">
+        <label>Kategori</label>
+        <select id="guestCategory">
+          <option>Keluarga</option>
+          <option>Teman</option>
+          <option>Rekan kerja</option>
+          <option>Tetangga</option>
+          <option>Lainnya</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Jumlah orang</label>
+        <input type="number" id="guestCount" min="1" value="1">
+      </div>
+      <div class="field">
+        <label>Konfirmasi kehadiran</label>
+        <select id="guestRsvp">
+          <option>Belum konfirmasi</option>
+          <option>Hadir</option>
+          <option>Tidak hadir</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="addGuest()">+ Tambah Tamu</button>
+  </div>
+  <div class="card">
+    <h3 class="section-title">Daftar Tamu</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Nama</th><th>Kategori</th><th>Jumlah</th><th>RSVP</th><th>Aksi</th></tr></thead>
+        <tbody id="guestTable"></tbody>
+      </table>
+    </div>
+    <div class="stat-value" id="guestTotal">Total: 0 orang</div>
+  </div>
+</section>
+
+<!-- VENUE -->
+<section class="page" id="venue">
+  <div class="card">
+    <h3 class="section-title">Checklist Venue dan Acara</h3>
+    <div id="venueList"></div>
+  </div>
+</section>
+
+<!-- KESEHATAN -->
+<section class="page" id="health">
+  <div class="card">
+    <h3 class="section-title">Persiapan Kesehatan Pranikah</h3>
+    <p class="note">Checklist ini untuk membantu mencatat konsultasi dan pemeriksaan. Jenis pemeriksaan disesuaikan dengan arahan tenaga kesehatan.</p>
+    <div class="form-grid">
+      <div class="field">
+        <label>Tanggal pemeriksaan</label>
+        <input type="date" id="healthDate">
+      </div>
+      <div class="field">
+        <label>Fasilitas kesehatan</label>
+        <input id="healthPlace" placeholder="Puskesmas / rumah sakit">
+      </div>
+    </div>
+    <div class="field">
+      <label>Catatan hasil / tindak lanjut</label>
+      <textarea id="healthNote" placeholder="Catatan pemeriksaan..."></textarea>
+    </div>
+    <button class="btn" onclick="saveHealth()">Simpan Catatan</button>
+  </div>
+  <div class="card">
+    <h3 class="section-title">Checklist Pemeriksaan</h3>
+    <div id="healthList"></div>
+  </div>
+</section>
+
+<!-- BACKUP -->
+<section class="page" id="backup">
+  <div class="card">
+    <h3 class="section-title">Backup dan Pemulihan Data</h3>
+    <p class="note">Data tersimpan di browser perangkat ini. Ekspor backup secara berkala agar data tidak hilang saat browser dibersihkan atau berganti perangkat.</p>
+    <div class="actions">
+      <button class="btn" onclick="exportData()">Download Backup JSON</button>
+      <button class="btn secondary" onclick="document.getElementById('importFile').click()">Import Backup</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(event)">
+    </div>
+    <div class="actions">
+      <button class="btn danger" onclick="resetData()">Reset Seluruh Data</button>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+const KEY="rencanaKitaWeddingV3";
+
+const defaults={
+  weddingDate:"",
+  settings:{target:70000000,months:8,a:2000000,b:5000000},
+  deposits:[],
+  gifts:[],
+  guests:[],
+  mahar:null,
+  note:"",
+  health:{date:"",place:"",note:""},
+  checks:{},
+  rundown:[
+    ["10 Bulan Sebelum","Menentukan tanggal dan konsep pernikahan","Membuat anggaran awal","Diskusi keluarga kedua pihak","Menentukan jumlah tamu"],
+    ["9 Bulan Sebelum","Survei gedung atau venue","Survei katering","Menentukan lokasi akad dan resepsi"],
+    ["8 Bulan Sebelum","Booking venue","Menentukan dekorasi","Mencari vendor dokumentasi","Mulai menabung rutin"],
+    ["7 Bulan Sebelum","Memilih busana pengantin","Menentukan MUA","Membuat daftar seserahan","Merencanakan mahar"],
+    ["6 Bulan Sebelum","Mencari undangan","Menentukan souvenir","Konsultasi administrasi pernikahan","Menyusun daftar tamu"],
+    ["5 Bulan Sebelum","Booking katering","Menentukan hiburan","Memesan busana","Mengecek progres tabungan"],
+    ["4 Bulan Sebelum","Melengkapi dokumen KUA","Memastikan vendor","Menyusun rundown acara","Menentukan desain undangan"],
+    ["3 Bulan Sebelum","Menyebarkan undangan awal","Finalisasi seserahan dan mahar","Menjadwalkan pemeriksaan kesehatan","Konfirmasi vendor"],
+    ["2 Bulan Sebelum","Konfirmasi jumlah tamu","Finalisasi menu katering","Fitting busana","Menyusun susunan acara"],
+    ["1 Bulan Sebelum","Konfirmasi seluruh vendor","Menyiapkan perlengkapan akad","Konfirmasi tamu","Pemeriksaan akhir seluruh kebutuhan"]
+  ],
+  kuaItems:[
+    "Surat pengantar nikah dari desa/kelurahan",
+    "Fotokopi KTP calon pengantin",
+    "Fotokopi Kartu Keluarga",
+    "Fotokopi akta kelahiran",
+    "Pas foto sesuai ketentuan KUA",
+    "Surat rekomendasi nikah jika diperlukan",
+    "Surat persetujuan kedua calon pengantin",
+    "Dokumen wali nikah",
+    "Surat keterangan sehat / imunisasi sesuai ketentuan",
+    "Dokumen tambahan sesuai kondisi calon pengantin"
+  ],
+  venueItems:[
+    "Menentukan lokasi akad nikah",
+    "Menentukan lokasi resepsi",
+    "Memastikan kapasitas tempat",
+    "Memastikan area parkir",
+    "Memastikan listrik dan sound system",
+    "Memastikan dekorasi dan pelaminan",
+    "Memastikan meja penerima tamu",
+    "Menentukan area katering",
+    "Menentukan tempat keluarga",
+    "Mengecek toilet dan fasilitas umum",
+    "Menyiapkan denah tempat duduk",
+    "Konfirmasi jadwal penggunaan venue"
+  ],
+  healthItems:[
+    "Konsultasi pranikah dengan tenaga kesehatan",
+    "Pemeriksaan kesehatan umum",
+    "Pemeriksaan darah sesuai anjuran",
+    "Pemeriksaan golongan darah",
+    "Pemeriksaan status imunisasi sesuai anjuran",
+    "Konseling kesehatan reproduksi",
+    "Diskusi hasil pemeriksaan dengan tenaga kesehatan"
+  ]
+};
+
+function clone(obj){return JSON.parse(JSON.stringify(obj))}
+
+function loadData(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(KEY));
+    if(!saved)return clone(defaults);
+    return {
+      ...clone(defaults),
+      ...saved,
+      settings:{...defaults.settings,...(saved.settings||{})},
+      health:{...defaults.health,...(saved.health||{})},
+      checks:saved.checks||{}
+    };
+  }catch(e){return clone(defaults)}
+}
+
+let data=loadData();
+
+function $(id){return document.getElementById(id)}
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(data));
+  renderAll();
+}
+
+function money(value){
+  return new Intl.NumberFormat("id-ID",{
+    style:"currency",
+    currency:"IDR",
+    minimumFractionDigits:0,
+    maximumFractionDigits:0
+  }).format(Number(value)||0);
+}
+
+function numberFromInput(id){
+  return Number(String($(id).value).replace(/\D/g,""))||0;
+}
+
+function formatRupiah(value){
+  const digits=String(value).replace(/\D/g,"");
+  return digits?"Rp"+Number(digits).toLocaleString("id-ID"):"";
+}
+
+function setRupiah(id,value){
+  $(id).value=value?formatRupiah(value):"";
+}
+
+function setupRupiahInputs(){
+  document.querySelectorAll(".rupiah").forEach(input=>{
+    input.addEventListener("input",()=>{
+      input.value=formatRupiah(input.value);
+    });
+    if(input.value)input.value=formatRupiah(input.value);
+  });
+}
+
+/* NAVIGATION */
+function showPage(page){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  $(page).classList.add("active");
+  document.querySelector(`[data-page="${page}"]`).classList.add("active");
+
+  const titles={
+    dashboard:"Dashboard",
+    rundown:"Rundown 10 Bulan",
+    savings:"Tabungan Pernikahan",
+    seserahan:"Daftar Seserahan",
+    mahar:"Perencanaan Mahar",
+    kua:"Dokumen KUA",
+    guests:"Daftar Tamu",
+    venue:"Venue dan Acara",
+    health:"Kesehatan Pranikah",
+    backup:"Backup Data"
+  };
+  $("pageTitle").textContent=titles[page]||"Dashboard";
+}
+
+document.querySelectorAll(".nav button").forEach(button=>{
+  button.addEventListener("click",()=>showPage(button.dataset.page));
+});
+
+/* COUNTDOWN */
+function saveWeddingDate(){
+  const date=$("weddingDate").value;
+  if(!date){
+    alert("Silakan pilih tanggal pernikahan terlebih dahulu.");
+    return;
+  }
+  if(new Date(date+"T00:00:00").getTime()<new Date(new Date().toDateString()).getTime()){
+    if(!confirm("Tanggal yang dipilih sudah lewat. Tetap simpan?"))return;
+  }
+  data.weddingDate=date;
+  save();
+  updateCountdown();
+  alert("Tanggal Hari H berhasil disimpan.");
+}
+
+function updateCountdown(){
+  const date=data.weddingDate;
+  if(!date){
+    $("countDays").textContent="---";
+    $("countHours").textContent="00";
+    $("countMinutes").textContent="00";
+    $("countSeconds").textContent="00";
+    $("countWeeks").textContent="--";
+    $("weddingDateDisplay").textContent="Tentukan tanggal istimewa kalian";
+    $("countdownMessage").textContent="Setiap detik membawa kita lebih dekat.";
+    $("countProgressText").textContent="Tanggal belum ditentukan";
+    $("countProgressBar").style.width="0%";
+    return;
+  }
+
+  const target=new Date(date+"T00:00:00").getTime();
+  const now=Date.now();
+  const distance=target-now;
+  const dateLabel=new Date(date+"T00:00:00").toLocaleDateString("id-ID",{
+    weekday:"long",day:"numeric",month:"long",year:"numeric"
+  });
+  $("weddingDateDisplay").textContent=dateLabel;
+
+  if(distance<=0){
+    $("countDays").textContent="00";
+    $("countHours").textContent="00";
+    $("countMinutes").textContent="00";
+    $("countSeconds").textContent="00";
+    $("countWeeks").textContent="00";
+    $("countdownMessage").textContent=distance>-86400000
+      ?"Hari bahagia telah tiba! Selamat menempuh hidup baru ♡"
+      :"Hari istimewa kalian telah berlalu. Semoga bahagia selalu ♡";
+    $("countProgressText").textContent="Hari H";
+    $("countProgressBar").style.width="100%";
+    return;
+  }
+
+  const days=Math.floor(distance/86400000);
+  const hours=Math.floor((distance%86400000)/3600000);
+  const minutes=Math.floor((distance%3600000)/60000);
+  const seconds=Math.floor((distance%60000)/1000);
+  const weeks=Math.floor(days/7);
+
+  $("countDays").textContent=days.toLocaleString("id-ID");
+  $("countHours").textContent=String(hours).padStart(2,"0");
+  $("countMinutes").textContent=String(minutes).padStart(2,"0");
+  $("countSeconds").textContent=String(seconds).padStart(2,"0");
+  $("countWeeks").textContent=String(weeks).padStart(2,"0");
+  $("countdownMessage").textContent="Semakin dekat menuju hari istimewa kita ♡";
+  $("countProgressText").textContent=days+" hari tersisa";
+
+  const start=new Date();
+  start.setMonth(start.getMonth()-10);
+  const total=target-start.getTime();
+  const elapsed=now-start.getTime();
+  const progress=Math.max(0,Math.min(100,total>0?elapsed/total*100:0));
+  $("countProgressBar").style.width=progress+"%";
+}
+
+/* CHECKLIST */
+function checked(key){return !!data.checks[key]}
+
+function toggleCheck(key,value){
+  data.checks[key]=value;
+  save();
+}
+
+function checkboxList(containerId,items,prefix){
+  $(containerId).innerHTML=items.map((item,i)=>{
+    const key=prefix+"_"+i;
+    const done=checked(key);
+    return `<label class="check-row ${done?"done":""}">
+      <input type="checkbox" ${done?"checked":""}
+      onchange="toggleCheck('${key}',this.checked)">
+      <span>${escapeHTML(item)}</span>
+    </label>`;
+  }).join("");
+}
+
+function renderRundown(){
+  $("rundownList").innerHTML=data.rundown.map((month,i)=>{
+    const title=month[0],items=month.slice(1);
+    const count=items.filter((_,j)=>checked("run_"+i+"_"+j)).length;
+    return `<div class="card month-card">
+      <div class="month-head">${escapeHTML(title)}</div>
+      <div class="note">${count}/${items.length} kegiatan selesai</div>
+      <div class="progress"><div style="width:${items.length?count/items.length*100:0}%"></div></div>
+      ${items.map((item,j)=>{
+        const key="run_"+i+"_"+j,done=checked(key);
+        return `<label class="check-row ${done?"done":""}">
+          <input type="checkbox" ${done?"checked":""}
+          onchange="toggleCheck('${key}',this.checked)">
+          <span>${escapeHTML(item)}</span>
+        </label>`;
+      }).join("")}
+    </div>`;
+  }).join("");
+}
+
+/* TABUNGAN */
+function saveSettings(){
+  data.settings={
+    target:numberFromInput("target"),
+    months:Math.max(1,Number($("months").value)||1),
+    a:numberFromInput("contribA"),
+    b:numberFromInput("contribB")
+  };
+  save();
+  alert("Pengaturan tabungan berhasil disimpan.");
+}
+
+function addDeposit(){
+  const amount=numberFromInput("depositAmount");
+  const date=$("depositDate").value;
+  if(!amount||!date){
+    alert("Isi nominal dan tanggal setoran terlebih dahulu.");
+    return;
+  }
+  data.deposits.push({
+    id:Date.now(),person:$("depositor").value,amount,date
+  });
+  $("depositAmount").value="";
+  save();
+}
+
+function deleteDeposit(id){
+  if(!confirm("Hapus catatan setoran ini?"))return;
+  data.deposits=data.deposits.filter(x=>x.id!==id);
+  save();
+}
+
+function renderSavings(){
+  const s=data.settings;
+  setRupiah("target",s.target);
+  $("months").value=s.months;
+  setRupiah("contribA",s.a);
+  setRupiah("contribB",s.b);
+
+  $("monthlyTarget").textContent=money(s.target/s.months);
+  $("monthlyContribution").textContent=money(s.a+s.b);
+
+  $("depositTable").innerHTML=data.deposits.length?
+    data.deposits.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(d=>`
+      <tr>
+        <td>${escapeHTML(d.date)}</td>
+        <td>Calon ${escapeHTML(d.person)}</td>
+        <td>${money(d.amount)}</td>
+        <td><button class="btn danger small" onclick="deleteDeposit(${d.id})">Hapus</button></td>
+      </tr>`).join("") :
+    `<tr><td colspan="4" class="empty">Belum ada setoran.</td></tr>`;
+}
+
+/* SESERAHAN */
+function addGift(){
+  const name=$("giftName").value.trim();
+  const qty=Math.max(1,Number($("giftQty").value)||1);
+  const price=numberFromInput("giftPrice");
+  let link=$("giftLink").value.trim();
+
+  if(!name){alert("Masukkan nama barang.");return}
+  if(link){
+    try{
+      const url=new URL(link);
+      if(!["http:","https:"].includes(url.protocol))throw new Error();
+      link=url.href;
+    }catch(e){
+      alert("Masukkan link produk yang valid dengan http atau https.");
+      return;
+    }
+  }
+
+  data.gifts.push({
+    id:Date.now(),name,qty,price,link,status:"Belum dibeli"
+  });
+  $("giftName").value="";
+  $("giftQty").value=1;
+  $("giftPrice").value="";
+  $("giftLink").value="";
+  save();
+}
+
+function updateGiftStatus(id,status){
+  const gift=data.gifts.find(x=>x.id===id);
+  if(gift){gift.status=status;save()}
+}
+
+function deleteGift(id){
+  if(!confirm("Hapus barang seserahan ini?"))return;
+  data.gifts=data.gifts.filter(x=>x.id!==id);
+  save();
+}
+
+function renderGifts(){
+  let total=0;
+  $("giftTable").innerHTML=data.gifts.length?data.gifts.map(g=>{
+    const subtotal=g.qty*g.price;
+    total+=subtotal;
+    let product="-";
+    if(g.link){
+      product=`<a class="link" href="${escapeHTML(g.link)}" target="_blank" rel="noopener noreferrer">Lihat Produk ↗</a>`;
+    }
+    return `<tr>
+      <td>${escapeHTML(g.name)}</td>
+      <td>${g.qty}</td>
+      <td>${money(g.price)}</td>
+      <td>${money(subtotal)}</td>
+      <td><select onchange="updateGiftStatus(${g.id},this.value)">
+        <option ${g.status==="Belum dibeli"?"selected":""}>Belum dibeli</option>
+        <option ${g.status==="Sudah dibeli"?"selected":""}>Sudah dibeli</option>
+        <option ${g.status==="Sudah disiapkan"?"selected":""}>Sudah disiapkan</option>
+      </select></td>
+      <td>${product}</td>
+      <td><button class="btn danger small" onclick="deleteGift(${g.id})">Hapus</button></td>
+    </tr>`;
+  }).join(""):`<tr><td colspan="7" class="empty">Belum ada barang seserahan.</td></tr>`;
+  $("giftTotal").textContent="Total: "+money(total);
+}
+
+/* MAHAR */
+function saveMahar(){
+  data.mahar={
+    type:$("maharType").value,
+    value:numberFromInput("maharValue"),
+    detail:$("maharDetail").value.trim(),
+    status:$("maharStatus").value,
+    note:$("maharNote").value.trim()
+  };
+  save();
+  alert("Data mahar berhasil disimpan.");
+}
+
+function renderMahar(){
+  const m=data.mahar;
+  if(!m){
+    $("maharDisplay").textContent="Belum ada data mahar.";
+    return;
+  }
+  $("maharType").value=m.type;
+  setRupiah("maharValue",m.value);
+  $("maharDetail").value=m.detail||"";
+  $("maharStatus").value=m.status;
+  $("maharNote").value=m.note||"";
+  $("maharDisplay").innerHTML=`
+    <p><b>Jenis:</b> ${escapeHTML(m.type)}</p>
+    <p><b>Nilai:</b> ${money(m.value)}</p>
+    <p><b>Detail:</b> ${escapeHTML(m.detail||"-")}</p>
+    <p><b>Status:</b> ${escapeHTML(m.status)}</p>
+    <p><b>Catatan:</b> ${escapeHTML(m.note||"-")}</p>`;
+}
+
+/* DAFTAR TAMU */
+function addGuest(){
+  const name=$("guestName").value.trim();
+  const count=Math.max(1,Number($("guestCount").value)||1);
+  if(!name){alert("Masukkan nama tamu.");return}
+  data.guests.push({
+    id:Date.now(),name,count,
+    category:$("guestCategory").value,
+    rsvp:$("guestRsvp").value
+  });
+  $("guestName").value="";
+  $("guestCount").value=1;
+  save();
+}
+
+function updateGuest(id,rsvp){
+  const guest=data.guests.find(x=>x.id===id);
+  if(guest){guest.rsvp=rsvp;save()}
+}
+
+function deleteGuest(id){
+  if(!confirm("Hapus tamu ini?"))return;
+  data.guests=data.guests.filter(x=>x.id!==id);
+  save();
+}
+
+function renderGuests(){
+  let total=0;
+  $("guestTable").innerHTML=data.guests.length?data.guests.map(g=>{
+    total+=g.count;
+    return `<tr>
+      <td>${escapeHTML(g.name)}</td>
+      <td>${escapeHTML(g.category)}</td>
+      <td>${g.count}</td>
+      <td><select onchange="updateGuest(${g.id},this.value)">
+        ${["Belum konfirmasi","Hadir","Tidak hadir"].map(x=>
+          `<option ${g.rsvp===x?"selected":""}>${x}</option>`
+        ).join("")}
+      </select></td>
+      <td><button class="btn danger small" onclick="deleteGuest(${g.id})">Hapus</button></td>
+    </tr>`;
+  }).join(""):`<tr><td colspan="5" class="empty">Belum ada daftar tamu.</td></tr>`;
+  $("guestTotal").textContent="Total: "+total+" orang";
+  $("dashGuests").textContent=total;
+}
+
+/* CATATAN DAN KESEHATAN */
+function saveNote(){
+  data.note=$("dashboardNote").value;
+  save();
+  alert("Catatan berhasil disimpan.");
+}
+
+function saveHealth(){
+  data.health={
+    date:$("healthDate").value,
+    place:$("healthPlace").value,
+    note:$("healthNote").value
+  };
+  save();
+  alert("Catatan kesehatan berhasil disimpan.");
+}
+
+function renderHealth(){
+  $("healthDate").value=data.health.date||"";
+  $("healthPlace").value=data.health.place||"";
+  $("healthNote").value=data.health.note||"";
+}
+
+/* DASHBOARD */
+function renderDashboard(){
+  const target=data.settings.target||0;
+  const saved=data.deposits.reduce((sum,d)=>sum+d.amount,0);
+  const remaining=Math.max(0,target-saved);
+  const savingPercent=target?Math.min(100,saved/target*100):0;
+
+  $("dashTarget").textContent=money(target);
+  $("dashSaved").textContent=money(saved);
+  $("dashRemaining").textContent=money(remaining);
+  $("savingBar").style.width=savingPercent+"%";
+  $("savingText").textContent=savingPercent.toFixed(1)+"% dari target tercapai.";
+
+  $("dashboardNote").value=data.note||"";
+
+  const checks=Object.keys(data.checks);
+  const total=checks.length;
+  const done=checks.filter(k=>data.checks[k]).length;
+  const percent=total?Math.round(done/total*100):0;
+  $("overallBar").style.width=percent+"%";
+  $("overallText").textContent=percent+"% checklist selesai.";
+}
+
+/* RENDER SEMUA */
+function renderAll(){
+  renderRundown();
+  renderSavings();
+  renderGifts();
+  renderMahar();
+  renderGuests();
+  renderHealth();
+  checkboxList("kuaList",data.kuaItems,"kua");
+  checkboxList("venueList",data.venueItems,"venue");
+  checkboxList("healthList",data.healthItems,"health");
+  renderDashboard();
+  $("weddingDate").value=data.weddingDate||"";
+  updateCountdown();
+}
+
+/* BACKUP */
+function exportData(){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="backup-rencana-pernikahan.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importData(event){
+  const file=event.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const imported=JSON.parse(reader.result);
+      if(!imported.settings||!Array.isArray(imported.deposits)||!Array.isArray(imported.gifts)){
+        throw new Error();
+      }
+      if(!confirm("Import akan mengganti data saat ini. Lanjutkan?"))return;
+      data={
+        ...clone(defaults),
+        ...imported,
+        settings:{...defaults.settings,...imported.settings},
+        health:{...defaults.health,...(imported.health||{})},
+        checks:imported.checks||{}
+      };
+      save();
+      alert("Backup berhasil dipulihkan.");
+    }catch(e){
+      alert("File backup tidak valid.");
+    }
+    event.target.value="";
+  };
+  reader.readAsText(file);
+}
+
+function resetData(){
+  if(!confirm("Yakin ingin menghapus seluruh data persiapan pernikahan? Unduh backup terlebih dahulu jika diperlukan."))return;
+  if(!confirm("Konfirmasi sekali lagi: semua data akan direset."))return;
+  data=clone(defaults);
+  save();
+  alert("Data berhasil direset.");
+}
+
+/* INITIALIZATION */
+$("today").textContent=new Date().toLocaleDateString("id-ID",{
+  weekday:"long",day:"numeric",month:"long",year:"numeric"
+});
+$("depositDate").value=new Date().toISOString().slice(0,10);
+
+setupRupiahInputs();
+renderAll();
+setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
